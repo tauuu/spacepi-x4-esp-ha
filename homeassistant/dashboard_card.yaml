@@ -1,0 +1,40 @@
+# Lovelace card example. Check actual entity IDs in Developer Tools -> States.
+type: vertical-stack
+cards:
+  - type: entities
+    title: SpacePi X4 — левая камера
+    state_color: true
+    entities:
+      - entity: switch.spacepi_x4_chamber_l_drying
+        name: Сушка
+      - entity: switch.spacepi_x4_chamber_l_light
+        name: Подсветка
+      - entity: number.spacepi_x4_chamber_l_target_temperature
+        name: Уставка
+      - entity: sensor.spacepi_x4_chamber_l_temperature
+        name: Температура
+      - entity: sensor.spacepi_x4_chamber_l_humidity
+        name: Влажность
+  - type: entities
+    title: SpacePi X4 — правая камера
+    state_color: true
+    entities:
+      - entity: switch.spacepi_x4_chamber_r_drying
+        name: Сушка
+      - entity: switch.spacepi_x4_chamber_r_light
+        name: Подсветка
+      - entity: number.spacepi_x4_chamber_r_target_temperature
+        name: Уставка
+      - entity: sensor.spacepi_x4_chamber_r_temperature
+        name: Температура
+      - entity: sensor.spacepi_x4_chamber_r_humidity
+        name: Влажность
+  - type: entities
+    title: SpacePi X4 — диагностика
+    entities:
+      - entity: button.spacepi_x4_refresh_status
+      - entity: button.spacepi_x4_acknowledge_faults
+      - entity: sensor.spacepi_x4_fault_bits
+      - entity: text_sensor.spacepi_x4_mcu_status
+      - entity: text_sensor.spacepi_x4_mcu_link
+      - entity: button.spacepi_x4_stop_all_chambers

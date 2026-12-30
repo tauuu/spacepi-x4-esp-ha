@@ -1,0 +1,17 @@
+# Home Assistant script example (put under `scripts:` in configuration.yaml or create
+# the same actions in the UI). Check actual entity IDs in Developer Tools -> States.
+# Setting the target number starts heating immediately; turning the switch off stops it.
+spacepi_dry_pla_left_6h:
+  alias: "SpacePi X4: сушка PLA 6 ч (левая камера)"
+  mode: single
+  sequence:
+    - action: number.set_value
+      target:
+        entity_id: number.spacepi_x4_chamber_l_target_temperature
+      data:
+        value: 50
+    - delay:
+        hours: 6
+    - action: switch.turn_off
+      target:
+        entity_id: switch.spacepi_x4_chamber_l_drying
